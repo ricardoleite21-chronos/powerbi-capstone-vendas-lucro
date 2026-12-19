@@ -1,0 +1,37 @@
+MEASURE Fato[Linhas visíveis] = COALESCE(COUNTROWS(Fato), 0)
+
+MEASURE Fato[Mercados visíveis] = COALESCE(DISTINCTCOUNT(Fato[Pais]), 0)
+
+MEASURE Fato[Vendas líquidas] = SUM(Fato[VendaLiquida])
+
+MEASURE Fato[Vendas brutas] = SUM(Fato[VendaBruta])
+
+MEASURE Fato[Descontos] = SUM(Fato[Descontos])
+
+MEASURE Fato[Custo] = SUM(Fato[Custo])
+
+MEASURE Fato[Lucro] = [Vendas líquidas] - [Custo]
+
+MEASURE Fato[Lucro na fonte] = SUM(Fato[LucroOrigem])
+
+MEASURE Fato[Margem] = DIVIDE([Lucro], [Vendas líquidas])
+
+MEASURE Fato[Unidades] = SUM(Fato[Unidades])
+
+MEASURE Fato[Déficit de lucro] = IF([Lucro] < 0, [Lucro], BLANK())
+
+MEASURE Fato[Vendas set-dez 2013] = CALCULATE([Vendas líquidas], FILTER(ALL(Tempo), Tempo[Ano] = 2013 && Tempo[Mes] >= 9))
+
+MEASURE Fato[Lucro set-dez 2013] = CALCULATE([Lucro], FILTER(ALL(Tempo), Tempo[Ano] = 2013 && Tempo[Mes] >= 9))
+
+MEASURE Fato[Margem set-dez 2013] = CALCULATE([Margem], FILTER(ALL(Tempo), Tempo[Ano] = 2013 && Tempo[Mes] >= 9))
+
+MEASURE Fato[Vendas set-dez 2014] = CALCULATE([Vendas líquidas], FILTER(ALL(Tempo), Tempo[Ano] = 2014 && Tempo[Mes] >= 9))
+
+MEASURE Fato[Lucro set-dez 2014] = CALCULATE([Lucro], FILTER(ALL(Tempo), Tempo[Ano] = 2014 && Tempo[Mes] >= 9))
+
+MEASURE Fato[Margem set-dez 2014] = CALCULATE([Margem], FILTER(ALL(Tempo), Tempo[Ano] = 2014 && Tempo[Mes] >= 9))
+
+MEASURE Fato[Crescimento vendas set-dez] = DIVIDE([Vendas set-dez 2014] - [Vendas set-dez 2013], [Vendas set-dez 2013])
+
+MEASURE Fato[Variação margem set-dez (pp)] = IF(NOT ISBLANK([Margem set-dez 2013]) && NOT ISBLANK([Margem set-dez 2014]), 100 * ([Margem set-dez 2014] - [Margem set-dez 2013]))

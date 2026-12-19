@@ -1,0 +1,14 @@
+{
+  "name": "Capstone Financeiro",
+  "dataColors": [
+    "#277b91",
+    "#163950",
+    "#edb55b",
+    "#a34b45",
+    "#526984",
+    "#339b85"
+  ],
+  "background": "#F0F5FA",
+  "foreground": "#183650",
+  "tableAccent": "#277B91"
+}

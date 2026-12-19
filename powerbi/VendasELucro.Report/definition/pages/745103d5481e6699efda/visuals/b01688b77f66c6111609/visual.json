@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b01688b77f66c6111609",
+  "position": {
+    "x": 20,
+    "y": 140,
+    "z": 5000,
+    "height": 240,
+    "width": 1240,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mercado"
+                    }
+                  },
+                  "Property": "Pais"
+                }
+              },
+              "queryRef": "Mercado.Pais",
+              "nativeQueryRef": "Pais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Vendas set-dez 2013"
+                }
+              },
+              "queryRef": "Fato.Vendas set-dez 2013",
+              "nativeQueryRef": "Vendas set-dez 2013"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Vendas set-dez 2014"
+                }
+              },
+              "queryRef": "Fato.Vendas set-dez 2014",
+              "nativeQueryRef": "Vendas set-dez 2014"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Crescimento vendas set-dez"
+                }
+              },
+              "queryRef": "Fato.Crescimento vendas set-dez",
+              "nativeQueryRef": "Crescimento vendas set-dez"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Margem set-dez 2013"
+                }
+              },
+              "queryRef": "Fato.Margem set-dez 2013",
+              "nativeQueryRef": "Margem set-dez 2013"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Margem set-dez 2014"
+                }
+              },
+              "queryRef": "Fato.Margem set-dez 2014",
+              "nativeQueryRef": "Margem set-dez 2014"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Variação margem set-dez (pp)"
+                }
+              },
+              "queryRef": "Fato.Variação margem set-dez (pp)",
+              "nativeQueryRef": "Variação margem set-dez (pp)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comparação justa por país | setembro a dezembro'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela. Comparação justa por país | setembro a dezembro. As linhas mostram os recortes; as colunas exibem as medidas identificadas nos cabeçalhos.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

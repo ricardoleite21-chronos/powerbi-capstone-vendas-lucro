@@ -1,0 +1,5 @@
+﻿Função;Linhas esperadas;Mercados esperados;Vendas esperadas (0 no CSV se vazio);Lucro esperado (0 no CSV se vazio);Países permitidos
+Sem função simulada;700;5;118726350.2600;16893702.2600;Todos os mercados
+Mercado_Canada;140;1;24887654.8850;3529228.8850;Canada
+Mercado_Alemanha;140;1;23505340.8200;3680388.8200;Germany
+Sem_Acesso;0;0;0;0;Nenhum

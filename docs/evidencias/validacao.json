@@ -1,0 +1,17 @@
+{
+  "linhas": 700,
+  "combinacoes_mes_mercado": 80,
+  "grao": "linha do Financial Sample; não é pedido individual",
+  "testes": [
+    "chaves de campos presentes",
+    "unicidade das linhas completas",
+    "venda bruta menos desconto = venda líquida",
+    "venda líquida menos custo = lucro informado",
+    "reconciliação por mês, país, produto e segmento",
+    "80 cruzamentos mês × país conferidos",
+    "meses equivalentes e sinal de margem/lucro conferidos"
+  ],
+  "rls_simulacao": "três funções e controle sem filtro; teste Python, não motor DAX",
+  "desktop": "não executado neste ambiente",
+  "service": "não publicado"
+}

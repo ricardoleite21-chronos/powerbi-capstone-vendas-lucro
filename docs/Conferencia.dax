@@ -1,0 +1,33 @@
+// Cole na Exibição de consulta DAX do Power BI Desktop, depois de atualizar.
+EVALUATE
+ROW(
+  "Vendas", [Vendas líquidas],
+  "Lucro", [Lucro],
+  "Custo", [Custo],
+  "DifL", [Lucro] - [Lucro na fonte],
+  "Margem", [Margem],
+  "Vendas set-dez 2014", [Vendas set-dez 2014],
+  "Crescimento set-dez", [Crescimento vendas set-dez]
+)
+EVALUATE
+SUMMARIZECOLUMNS(
+  Tempo[AnoMes],
+  Mercado[Pais],
+  "Vendas", [Vendas líquidas],
+  "Lucro", [Lucro],
+  "Margem", [Margem]
+)
+ORDER BY Tempo[AnoMes], Mercado[Pais]
+EVALUATE
+SUMMARIZECOLUMNS(
+  Mercado[Pais],
+  "Vendas set-dez 2013", [Vendas set-dez 2013],
+  "Vendas set-dez 2014", [Vendas set-dez 2014],
+  "Crescimento", [Crescimento vendas set-dez],
+  "Variação de margem em pp", [Variação margem set-dez (pp)]
+)
+ORDER BY Mercado[Pais]
+// Na página Auditoria de acesso, execute uma vez por função em "Exibir como".
+EVALUATE
+ROW("Mercados", [Mercados visíveis], "Linhas", [Linhas visíveis],
+    "Vendas", [Vendas líquidas], "Lucro", [Lucro])

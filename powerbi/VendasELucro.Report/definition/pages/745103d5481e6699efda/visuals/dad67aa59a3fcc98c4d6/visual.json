@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "dad67aa59a3fcc98c4d6",
+  "position": {
+    "x": 646,
+    "y": 398,
+    "z": 7000,
+    "height": 300,
+    "width": 614,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Segmento"
+                    }
+                  },
+                  "Property": "Segmento"
+                }
+              },
+              "queryRef": "Segmento.Segmento",
+              "nativeQueryRef": "Segmento"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Lucro set-dez 2013"
+                }
+              },
+              "queryRef": "Fato.Lucro set-dez 2013",
+              "nativeQueryRef": "Lucro set-dez 2013"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Lucro set-dez 2014"
+                }
+              },
+              "queryRef": "Fato.Lucro set-dez 2014",
+              "nativeQueryRef": "Lucro set-dez 2014"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fato"
+                  }
+                },
+                "Property": "Lucro set-dez 2013"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lucro set-dez por segmento'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gráfico de barras. Lucro set-dez por segmento. Compare os valores pelos nomes das categorias e medidas.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

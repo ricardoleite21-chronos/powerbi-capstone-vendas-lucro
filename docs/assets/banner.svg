@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 246" role="img" aria-labelledby="t d">
+<title id="t">Vendas e Lucro no Power BI</title><desc id="d">Aplicação dos oito módulos da formação Microsoft via Coursera</desc>
+<defs><linearGradient id="g"><stop stop-color="#0b2135"/><stop offset="1" stop-color="#185264"/></linearGradient></defs>
+<rect width="1120" height="246" rx="19" fill="url(#g)"/>
+<path d="M0 201Q275 149 543 216T1120 160V227Q1120 246 1101 246H19Q0 246 0 227Z" fill="#b5fbef" opacity=".10"/>
+<g font-family="sans-serif"><text x="42" y="57" font-size="15" fill="#99eedf" font-weight="700" letter-spacing="2">PORTFÓLIO DE BI | CAPSTONE COMERCIAL · V2.0</text>
+<text x="40" y="125" font-size="52" fill="white" font-weight="740">Vendas e Lucro no Power BI</text>
+<text x="43" y="166" font-size="23" fill="#d4e9ed">Relatório de vendas · Relatório de lucro · Painel executivo</text>
+<text x="43" y="212" font-size="15" fill="#aeeadb">MICROSOFT VIA COURSERA  /  OITO MÓDULOS MAPEADOS</text></g>
+<g opacity=".72"><rect x="924" y="134" width="25" height="48" rx="5" fill="#83d8cd"/><rect x="960" y="110" width="25" height="72" rx="5" fill="#83d8cd"/><rect x="996" y="83" width="25" height="99" rx="5" fill="#ffca69"/><rect x="1032" y="97" width="25" height="85" rx="5" fill="#83d8cd"/></g></svg>

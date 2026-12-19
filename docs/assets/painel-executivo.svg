@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 565" role="img" aria-labelledby="t desc"><title id="t">Vendas e lucro no Financial Sample</title><desc id="desc">Comparação entre setembro e dezembro de 2013 e 2014. Todos os países aumentaram vendas, mas Canadá e Alemanha perderam margem.</desc>
+<style>text{font-family:system-ui,sans-serif}.big{font-size:31px;font-weight:750;fill:#142f48}.k{font-size:13px;font-weight:700;fill:#42576d}.body{font-size:17px;fill:#142f48}.small{font-size:14px;fill:#42576d}.inv{font-size:16px;fill:#fff}.name{font-weight:650;font-size:16px;fill:#183650}.warn{fill:#9e3830;font-weight:700;font-size:16px}.good{fill:#1d6259;font-weight:650;font-size:16px}</style>
+<rect width="1170" height="565" fill="#f0f5fa" rx="22"/>
+<text x="24" y="37" class="k">VISÃO EXECUTIVA | FINANCIAL SAMPLE · SET–DEZ 2014 VS. SET–DEZ 2013</text>
+<text x="24" y="74" class="big">Mais vendas nem sempre melhoram a margem</text>
+<rect x="24" y="95" width="268" height="87" rx="13" fill="white"/>
+<text x="40" y="124" class="k">VENDAS 2014</text>
+<text x="40" y="158" class="big">36,16 mi</text>
+<rect x="309" y="95" width="268" height="87" rx="13" fill="white"/>
+<text x="325" y="124" class="k">LUCRO 2014</text>
+<text x="325" y="158" class="big">5,44 mi</text>
+<rect x="594" y="95" width="268" height="87" rx="13" fill="white"/>
+<text x="610" y="124" class="k">MARGEM 2014</text>
+<text x="610" y="158" class="big">15,03%</text>
+<rect x="879" y="95" width="268" height="87" rx="13" fill="white"/>
+<text x="895" y="124" class="k">CRESCIMENTO DE VENDAS</text>
+<text x="895" y="158" class="big">+36,88%</text>
+<text x="24" y="224" class="k">Mercado</text>
+<text x="345" y="224" class="k">Vendas | variação (%)</text>
+<text x="925" y="224" class="k">Margem | variação (pp)</text>
+<rect x="24" y="236" width="1122" height="38" rx="7" fill="#fff"/>
+<text x="40" y="260" class="name">França</text>
+<rect x="345" y="245" width="410" height="17" fill="#277b91" rx="4"/>
+<text x="765" y="260" class="small">+68,46%</text>
+<text x="980" y="260" class="good">+0,59 pp</text>
+<rect x="24" y="280" width="1122" height="38" rx="7" fill="#e7eff7"/>
+<text x="40" y="304" class="name">Canadá</text>
+<rect x="345" y="289" width="335" height="17" fill="#277b91" rx="4"/>
+<text x="690" y="304" class="small">+55,86%</text>
+<text x="980" y="304" class="warn">-0,88 pp</text>
+<rect x="24" y="324" width="1122" height="38" rx="7" fill="#fff"/>
+<text x="40" y="348" class="name">Alemanha</text>
+<rect x="345" y="333" width="130" height="17" fill="#277b91" rx="4"/>
+<text x="485" y="348" class="small">+21,67%</text>
+<text x="980" y="348" class="warn">-0,59 pp</text>
+<rect x="24" y="368" width="1122" height="38" rx="7" fill="#e7eff7"/>
+<text x="40" y="392" class="name">Estados Unidos</text>
+<rect x="345" y="377" width="129" height="17" fill="#277b91" rx="4"/>
+<text x="484" y="392" class="small">+21,59%</text>
+<text x="980" y="392" class="good">+1,13 pp</text>
+<rect x="24" y="412" width="1122" height="38" rx="7" fill="#fff"/>
+<text x="40" y="436" class="name">México</text>
+<rect x="345" y="421" width="111" height="17" fill="#277b91" rx="4"/>
+<text x="466" y="436" class="small">+18,53%</text>
+<text x="980" y="436" class="good">+1,35 pp</text>
+<rect x="24" y="484" width="1122" height="51" rx="12" fill="#173950"/>
+<text x="43" y="515" class="inv">Prioridade: investigar a compressão de margem no Canadá e na Alemanha, e a perda absoluta em Enterprise.</text>
+</svg>

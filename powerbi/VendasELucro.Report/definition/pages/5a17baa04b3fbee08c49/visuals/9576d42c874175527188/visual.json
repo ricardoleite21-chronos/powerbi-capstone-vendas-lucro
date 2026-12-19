@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "9576d42c874175527188",
+  "position": {
+    "x": 20,
+    "y": 145,
+    "z": 5000,
+    "height": 354,
+    "width": 1240,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mercado"
+                    }
+                  },
+                  "Property": "Pais"
+                }
+              },
+              "queryRef": "Mercado.Pais",
+              "nativeQueryRef": "Pais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Linhas visíveis"
+                }
+              },
+              "queryRef": "Fato.Linhas visíveis",
+              "nativeQueryRef": "Linhas visíveis"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Vendas líquidas"
+                }
+              },
+              "queryRef": "Fato.Vendas líquidas",
+              "nativeQueryRef": "Vendas líquidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Lucro"
+                }
+              },
+              "queryRef": "Fato.Lucro",
+              "nativeQueryRef": "Lucro"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fato"
+                    }
+                  },
+                  "Property": "Margem"
+                }
+              },
+              "queryRef": "Fato.Margem",
+              "nativeQueryRef": "Margem"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mercados visíveis e valores permitidos pela função'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela. Mercados visíveis e valores permitidos pela função. As linhas mostram os recortes; as colunas exibem as medidas identificadas nos cabeçalhos.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

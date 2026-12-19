@@ -1,0 +1,422 @@
+{
+  "name": "VendasELucro",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "pt-BR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "expressions": [
+      {
+        "name": "CaminhoExcel",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]"
+      },
+      {
+        "name": "FonteFinanceira",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Arquivo = if Text.Trim(CaminhoExcel) = \"\" then",
+          "        Web.Contents(\"https://download.microsoft.com\", [RelativePath = \"download/1/4/E/14EDED28-6C58-4055-A65C-23B4DA81C4DE/Financial%20Sample.xlsx\"])",
+          "        else File.Contents(CaminhoExcel),",
+          "    Excel = Excel.Workbook(Arquivo, null, true),",
+          "    Dados = Excel{[Item=\"financials\", Kind=\"Table\"]}[Data],",
+          "    Limpos = Table.TransformColumnNames(Dados, each Text.Trim(_)),",
+          "    Traduzidos = Table.RenameColumns(Limpos, {{\"Segment\", \"Segmento\"}, {\"Country\", \"Pais\"}, {\"Product\", \"Produto\"}, {\"Discount Band\", \"FaixaDesconto\"}, {\"Units Sold\", \"Unidades\"}, {\"Gross Sales\", \"VendaBruta\"}, {\"Discounts\", \"Descontos\"}, {\"Sales\", \"VendaLiquida\"}, {\"COGS\", \"Custo\"}, {\"Profit\", \"LucroOrigem\"}, {\"Date\", \"Data\"}}),",
+          "    Colunas = Table.SelectColumns(Traduzidos, {\"Segmento\", \"Pais\", \"Produto\", \"FaixaDesconto\", \"Unidades\", \"VendaBruta\", \"Descontos\", \"VendaLiquida\", \"Custo\", \"LucroOrigem\", \"Data\"}),",
+          "    Textos = Table.TransformColumns(Colunas, {{\"Pais\", Text.Trim, type text}, {\"Produto\", Text.Trim, type text}, {\"Segmento\", Text.Trim, type text}, {\"FaixaDesconto\", Text.Trim, type text}}),",
+          "    Tipos = Table.TransformColumnTypes(Textos, {{\"Segmento\", type text}, {\"Pais\", type text}, {\"Produto\", type text}, {\"FaixaDesconto\", type text}, {\"Unidades\", type number}, {\"VendaBruta\", Currency.Type}, {\"Descontos\", Currency.Type}, {\"VendaLiquida\", Currency.Type}, {\"Custo\", Currency.Type}, {\"LucroOrigem\", Currency.Type}, {\"Data\", type date}}, \"en-US\"),",
+          "    SemChave = Table.SelectRows(Tipos, each [Data] = null or [Pais] = null or [Pais] = \"\" or [Produto] = null or [Produto] = \"\" or [Segmento] = null or [Segmento] = \"\"),",
+          "    Resultado = if Table.RowCount(SemChave) > 0 then error \"Há linhas sem país, produto, segmento ou data.\" else Tipos",
+          "in",
+          "    Resultado"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Fato",
+        "columns": [
+          {
+            "name": "Segmento",
+            "dataType": "string",
+            "sourceColumn": "Segmento",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Pais",
+            "dataType": "string",
+            "sourceColumn": "Pais",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Produto",
+            "dataType": "string",
+            "sourceColumn": "Produto",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "FaixaDesconto",
+            "dataType": "string",
+            "sourceColumn": "FaixaDesconto",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Unidades",
+            "dataType": "double",
+            "sourceColumn": "Unidades",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "VendaBruta",
+            "dataType": "decimal",
+            "sourceColumn": "VendaBruta",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Descontos",
+            "dataType": "decimal",
+            "sourceColumn": "Descontos",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "VendaLiquida",
+            "dataType": "decimal",
+            "sourceColumn": "VendaLiquida",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Custo",
+            "dataType": "decimal",
+            "sourceColumn": "Custo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "LucroOrigem",
+            "dataType": "decimal",
+            "sourceColumn": "LucroOrigem",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Data",
+            "dataType": "dateTime",
+            "sourceColumn": "Data",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fato",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "FonteFinanceira"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Linhas visíveis",
+            "expression": "COALESCE(COUNTROWS(Fato), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mercados visíveis",
+            "expression": "COALESCE(DISTINCTCOUNT(Fato[Pais]), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Vendas líquidas",
+            "expression": "SUM(Fato[VendaLiquida])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Vendas brutas",
+            "expression": "SUM(Fato[VendaBruta])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Descontos",
+            "expression": "SUM(Fato[Descontos])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Custo",
+            "expression": "SUM(Fato[Custo])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Lucro",
+            "expression": "[Vendas líquidas] - [Custo]",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Lucro na fonte",
+            "expression": "SUM(Fato[LucroOrigem])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Margem",
+            "expression": "DIVIDE([Lucro], [Vendas líquidas])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Unidades",
+            "expression": "SUM(Fato[Unidades])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Déficit de lucro",
+            "expression": "IF([Lucro] < 0, [Lucro], BLANK())",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Vendas set-dez 2013",
+            "expression": "CALCULATE([Vendas líquidas], FILTER(ALL(Tempo), Tempo[Ano] = 2013 && Tempo[Mes] >= 9))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Lucro set-dez 2013",
+            "expression": "CALCULATE([Lucro], FILTER(ALL(Tempo), Tempo[Ano] = 2013 && Tempo[Mes] >= 9))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Margem set-dez 2013",
+            "expression": "CALCULATE([Margem], FILTER(ALL(Tempo), Tempo[Ano] = 2013 && Tempo[Mes] >= 9))",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Vendas set-dez 2014",
+            "expression": "CALCULATE([Vendas líquidas], FILTER(ALL(Tempo), Tempo[Ano] = 2014 && Tempo[Mes] >= 9))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Lucro set-dez 2014",
+            "expression": "CALCULATE([Lucro], FILTER(ALL(Tempo), Tempo[Ano] = 2014 && Tempo[Mes] >= 9))",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Margem set-dez 2014",
+            "expression": "CALCULATE([Margem], FILTER(ALL(Tempo), Tempo[Ano] = 2014 && Tempo[Mes] >= 9))",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Crescimento vendas set-dez",
+            "expression": "DIVIDE([Vendas set-dez 2014] - [Vendas set-dez 2013], [Vendas set-dez 2013])",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Variação margem set-dez (pp)",
+            "expression": "IF(NOT ISBLANK([Margem set-dez 2013]) && NOT ISBLANK([Margem set-dez 2014]), 100 * ([Margem set-dez 2014] - [Margem set-dez 2013]))",
+            "formatString": "0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+          }
+        ]
+      },
+      {
+        "name": "Tempo",
+        "columns": [
+          {
+            "name": "Data",
+            "dataType": "dateTime",
+            "sourceColumn": "Data",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isHidden": true
+          },
+          {
+            "name": "Ano",
+            "dataType": "int64",
+            "sourceColumn": "Ano",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "AnoMes",
+            "dataType": "string",
+            "sourceColumn": "AnoMes",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Tempo",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Inicio = Date.StartOfYear(List.Min(FonteFinanceira[Data])),",
+                "    Fim = Date.EndOfYear(List.Max(FonteFinanceira[Data])),",
+                "    Datas = List.Dates(Inicio, Duration.Days(Fim-Inicio)+1, #duration(1,0,0,0)),",
+                "    Tabela = Table.FromList(Datas, Splitter.SplitByNothing(), {\"Data\"}),",
+                "    Tipos = Table.TransformColumnTypes(Tabela, {{\"Data\", type date}}),",
+                "    Ano = Table.AddColumn(Tipos, \"Ano\", each Date.Year([Data]), Int64.Type),",
+                "    Mes = Table.AddColumn(Ano, \"Mes\", each Date.Month([Data]), Int64.Type),",
+                "    Rotulo = Table.AddColumn(Mes, \"AnoMes\", each Date.ToText([Data], \"yyyy-MM\", \"en-US\"), type text)",
+                "in",
+                "    Rotulo"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Mercado",
+        "columns": [
+          {
+            "name": "Pais",
+            "dataType": "string",
+            "sourceColumn": "Pais",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mercado",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "Table.Sort(Table.Distinct(Table.SelectColumns(FonteFinanceira, {\"Pais\"})), {{\"Pais\", Order.Ascending}})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Produto",
+        "columns": [
+          {
+            "name": "Produto",
+            "dataType": "string",
+            "sourceColumn": "Produto",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Produto",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "Table.Sort(Table.Distinct(Table.SelectColumns(FonteFinanceira, {\"Produto\"})), {{\"Produto\", Order.Ascending}})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Segmento",
+        "columns": [
+          {
+            "name": "Segmento",
+            "dataType": "string",
+            "sourceColumn": "Segmento",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Segmento",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "Table.Sort(Table.Distinct(Table.SelectColumns(FonteFinanceira, {\"Segmento\"})), {{\"Segmento\", Order.Ascending}})"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Fato_Tempo",
+        "fromTable": "Fato",
+        "fromColumn": "Data",
+        "toTable": "Tempo",
+        "toColumn": "Data"
+      },
+      {
+        "name": "Fato_Mercado",
+        "fromTable": "Fato",
+        "fromColumn": "Pais",
+        "toTable": "Mercado",
+        "toColumn": "Pais"
+      },
+      {
+        "name": "Fato_Produto",
+        "fromTable": "Fato",
+        "fromColumn": "Produto",
+        "toTable": "Produto",
+        "toColumn": "Produto"
+      },
+      {
+        "name": "Fato_Segmento",
+        "fromTable": "Fato",
+        "fromColumn": "Segmento",
+        "toTable": "Segmento",
+        "toColumn": "Segmento"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Mercado_Canada",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Mercado",
+            "filterExpression": "Mercado[Pais] = \"Canada\""
+          }
+        ]
+      },
+      {
+        "name": "Mercado_Alemanha",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Mercado",
+            "filterExpression": "Mercado[Pais] = \"Germany\""
+          }
+        ]
+      },
+      {
+        "name": "Sem_Acesso",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Mercado",
+            "filterExpression": "FALSE()"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
